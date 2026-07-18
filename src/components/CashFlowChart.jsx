@@ -1,33 +1,38 @@
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid,
-  Tooltip, ReferenceLine, ResponsiveContainer,
+  Tooltip, ReferenceLine, Legend, ResponsiveContainer,
 } from 'recharts';
 import { formatCurrency } from '../utils/calculations';
 
+const SINGLE_SERIES = [{ key: 'cashFlow', color: '#3399ff', name: 'Cash Flow' }];
+
 function CustomTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
-  const value = payload[0].value;
   return (
     <div className="chart-tooltip">
       <p className="tooltip-month">Month {label}</p>
-      <p className={value >= 0 ? 'positive' : 'negative'}>
-        {formatCurrency(value)}
-      </p>
+      {payload.map(p => (
+        <p key={p.dataKey} style={{ color: p.stroke }}>
+          {p.name}: <span className={p.value >= 0 ? 'positive' : 'negative'}>{formatCurrency(p.value)}</span>
+        </p>
+      ))}
     </div>
   );
 }
 
-function CashFlowChart({ data }) {
-  const allValues = data.map(d => d.cashFlow);
+function CashFlowChart({ data, series = SINGLE_SERIES }) {
+  const allValues = data.flatMap(d => series.map(s => d[s.key]).filter(v => v != null));
   const min = Math.min(...allValues);
   const max = Math.max(...allValues);
   const padding = (max - min) * 0.15 || 5000;
 
+  const isMulti = series.length > 1;
+
   return (
     <div className="chart-container">
       <h3 className="chart-title">Cumulative Cash Flow</h3>
-      <ResponsiveContainer width="100%" height={280}>
-        <LineChart data={data} margin={{ top: 10, right: 20, left: 10, bottom: 0 }}>
+      <ResponsiveContainer width="100%" height={isMulti ? 320 : 280}>
+        <LineChart data={data} margin={{ top: 10, right: 20, left: 10, bottom: isMulti ? 10 : 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#2a2d4a" />
           <XAxis
             dataKey="month"
@@ -42,15 +47,30 @@ function CashFlowChart({ data }) {
             domain={[min - padding, max + padding]}
           />
           <Tooltip content={<CustomTooltip />} />
-          <ReferenceLine y={0} stroke="#555577" strokeDasharray="6 3" label={{ value: 'Break even', fill: '#8892aa', fontSize: 11 }} />
-          <Line
-            type="monotone"
-            dataKey="cashFlow"
-            stroke="#3399ff"
-            strokeWidth={2.5}
-            dot={false}
-            activeDot={{ r: 5, fill: '#3399ff' }}
+          {isMulti && (
+            <Legend
+              wrapperStyle={{ paddingTop: '12px', fontSize: '12px', color: '#8892aa' }}
+            />
+          )}
+          <ReferenceLine
+            y={0}
+            stroke="#555577"
+            strokeDasharray="6 3"
+            label={{ value: 'Break even', fill: '#8892aa', fontSize: 11 }}
           />
+          {series.map(s => (
+            <Line
+              key={s.key}
+              type="monotone"
+              dataKey={s.key}
+              name={s.name}
+              stroke={s.color}
+              strokeWidth={2.5}
+              dot={false}
+              activeDot={{ r: 5, fill: s.color }}
+              connectNulls={false}
+            />
+          ))}
         </LineChart>
       </ResponsiveContainer>
     </div>

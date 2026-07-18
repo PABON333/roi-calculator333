@@ -211,3 +211,201 @@ input[type=number]::-webkit-outer-spin-button { opacity: 0.4; }
   font-size: 0.75rem;
   margin-bottom: 0.2rem;
 }
+
+/* ── Mode toggle ── */
+.mode-toggle {
+  display: flex;
+  margin-top: 1.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mode-tab {
+  flex: 1;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.mode-tab:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+.mode-tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ── Comparison inputs ── */
+.comparison-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.comparison-note {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.scenario-card {
+  background: var(--sidebar);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.scenario-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.scenario-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.scenario-card-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── Comparison results ── */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+@media (max-width: 700px) {
+  .comparison-grid { grid-template-columns: 1fr; }
+}
+.scenario-result-card {
+  background: var(--sidebar);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.scenario-result-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--card-border);
+}
+.scenario-result-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.scenario-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.scenario-stat .stat-value {
+  font-size: 1.1rem;
+}
+.scenario-delay {
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: block;
+  margin-top: 1px;
+}
+
+/* ── Monthly Breakdown Table ── */
+.table-section { margin-top: 1.5rem; }
+
+.toggle-table-btn {
+  width: 100%;
+  padding: 0.55rem 1rem;
+  background: transparent;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: border-color 0.15s, color 0.15s;
+  letter-spacing: 0.3px;
+}
+.toggle-table-btn:hover { border-color: var(--primary); color: var(--text); }
+
+.toggle-chevron {
+  font-size: 1rem;
+  display: inline-block;
+  transform: rotate(0deg);
+  transition: transform 0.2s;
+  line-height: 1;
+}
+.toggle-chevron.open { transform: rotate(90deg); }
+
+.table-scroll {
+  margin-top: 0.85rem;
+  overflow-x: auto;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+}
+
+.breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 480px;
+}
+
+.breakdown-table th {
+  background: var(--sidebar);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.6rem 0.9rem;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--card-border);
+}
+.col-month-header { text-align: center !important; }
+
+.breakdown-table td {
+  padding: 0.45rem 0.9rem;
+  text-align: right;
+  border-bottom: 1px solid rgba(255,255,255,0.035);
+  color: var(--text);
+  white-space: nowrap;
+}
+.col-month { text-align: center; color: var(--text-muted); }
+
+.breakdown-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+.breakdown-table tbody tr:last-child td { border-bottom: none; }
+
+/* Break-even row highlight */
+.break-even-row td { background: rgba(51,153,255,0.09) !important; }
+
+/* Ramp period cell */
+.ramp-cell { color: #f59e0b !important; font-weight: 600; }
+
+/* Compare mode column group headers */
+.col-group-row th { border-bottom: none; }
+.col-group {
+  text-align: center !important;
+  border-left: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border) !important;
+  padding-bottom: 0.4rem !important;
+}
+.col-baseline   { color: #3399ff !important; }
+.col-rotation   { color: #34d399 !important; }
+.col-onboarding { color: #f59e0b !important; }
