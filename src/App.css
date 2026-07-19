@@ -17,6 +17,19 @@
   --shadow:        0 4px 24px rgba(0,0,0,0.4);
 }
 
+/* ── Light theme overrides ── */
+[data-theme="light"] {
+  --bg:          #f0f4fb;
+  --sidebar:     #ffffff;
+  --card:        #ffffff;
+  --card-border: #dde3f0;
+  --text:        #1a1d2e;
+  --text-muted:  #64748b;
+  --positive:    #16a34a;
+  --negative:    #dc2626;
+  --shadow:      0 4px 24px rgba(0,0,0,0.07);
+}
+
 /* ── Base ── */
 body {
   font-family: system-ui, -apple-system, sans-serif;
@@ -53,6 +66,31 @@ body {
   font-weight: 500;
   color: var(--text);
 }
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+.header-btn {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.header-btn:hover { border-color: var(--primary); color: var(--text); }
+.header-btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.header-btn-primary:hover { background: var(--primary-dim); border-color: var(--primary-dim); color: #fff; }
+.header-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* ── Main ── */
 .app-main {
